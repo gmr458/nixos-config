@@ -5,13 +5,33 @@
   makeWrapper,
 }:
 
-stdenv.mkDerivation rec {
+let
+  version = "271.3588.0";
+
+  # Nix system -> upstream tarball suffix + hash.
+  # x86_64 has no suffix, aarch64 has "-aarch64".
+  sources = {
+    x86_64-linux = {
+      suffix = "";
+      hash = "sha256-AjLPlZ/1nhOMfOLoZlAYykYiytEIjWOqcn5bT2znNxc=";
+    };
+    aarch64-linux = {
+      suffix = "-aarch64";
+      hash = "sha256-oxg1dUkE+2KGqXS7QV7b3pcaGfuBZG/UMWAfV88z/1I=";
+    };
+  };
+
+  source =
+    sources.${stdenv.hostPlatform.system}
+      or (throw "kotlin-lsp: unsupported system ${stdenv.hostPlatform.system}");
+in
+stdenv.mkDerivation {
   pname = "kotlin-lsp";
-  version = "263.6379.0";
+  inherit version;
 
   src = fetchurl {
-    url = "https://download.jetbrains.com/language-server/kotlin-server/${version}/kotlin-server-${version}.tar.gz";
-    hash = "sha256-q4ykRV3C/F/hok2yvMxGwQQlTSxGUVXEJR7mXfjz98w=";
+    url = "https://download.jetbrains.com/language-server/kotlin-server/${version}/kotlin-server-${version}${source.suffix}.tar.gz";
+    inherit (source) hash;
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -49,7 +69,7 @@ stdenv.mkDerivation rec {
       binaryNativeCode
       binaryBytecode
     ];
-    platforms = [ "x86_64-linux" ];
+    platforms = builtins.attrNames sources;
     mainProgram = "intellij-server";
   };
 }
