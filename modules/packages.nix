@@ -74,6 +74,7 @@
     prettier
     python3
     ripgrep
+    (callPackage ../pkgs/roc-bin.nix { })
     rustup
     showmethekey
     spotify
