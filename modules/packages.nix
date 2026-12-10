@@ -19,16 +19,16 @@
     })
     bruno
     btop
+    bubblewrap
     bun
     carapace
     chromium
-    bubblewrap
     codex
     czkawka
     deno
     difftastic
-    dnsutils
     dmidecode
+    dnsutils
     fastfetch
     fd
     ffmpeg
@@ -36,9 +36,9 @@
     foliate
     foot
     fzf
-    ghostty
     gcc
     gh
+    ghostty
     git
     gnumake
     gnupg
@@ -48,6 +48,7 @@
     (google-chrome.override {
       commandLineArgs = "--no-first-run --no-default-browser-check";
     })
+    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
     imagemagick
     jq
     just
@@ -74,7 +75,7 @@
     prettier
     python3
     ripgrep
-    (callPackage ../pkgs/roc-bin.nix { })
+    roc
     rustup
     showmethekey
     spotify
@@ -84,10 +85,10 @@
     stylua
     sublime4
     telegram-desktop
+    tmux
     tokei
     tree
     tree-sitter
-    tmux
     unzip
     vim
     vivid
@@ -111,6 +112,5 @@
     })
     xwayland-satellite
     yt-dlp
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

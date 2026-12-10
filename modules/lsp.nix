@@ -6,12 +6,12 @@
     # bash-language-server
     # buf
     # clang-tools
-    vscode-langservers-extracted
     dockerfile-language-server
     # elixir-ls
     golangci-lint-langserver
     gopls
     intelephense
+    jdt-language-server
     (callPackage ../pkgs/kotlin-lsp.nix { })
     lua-language-server
     ols
@@ -26,6 +26,7 @@
     # templ
     typescript
     typescript-language-server
+    vscode-langservers-extracted
     yaml-language-server
   ];
 }
