@@ -85,6 +85,7 @@
     stylua
     sublime4
     telegram-desktop
+    temurin-bin-25
     tmux
     tokei
     tree
