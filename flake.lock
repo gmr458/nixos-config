@@ -1,26 +1,5 @@
 {
   "nodes": {
-    "flake-parts": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "neovim-nightly-overlay",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796169493,
-        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
     "helium": {
       "inputs": {
         "nixpkgs": [
@@ -61,59 +40,7 @@
         "type": "github"
       }
     },
-    "neovim-nightly-overlay": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "neovim-src": "neovim-src",
-        "nixpkgs": "nixpkgs"
-      },
-      "locked": {
-        "lastModified": 1797206559,
-        "narHash": "sha256-V58Cfk1zLl6cM/1fVMsQffF9zxWTW1N/c5cHWML5/1U=",
-        "owner": "nix-community",
-        "repo": "neovim-nightly-overlay",
-        "rev": "45f0074c6090ce9037e06e377de0d5f74044cc0c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "neovim-nightly-overlay",
-        "type": "github"
-      }
-    },
-    "neovim-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797185822,
-        "narHash": "sha256-h8KlyyDQ+O7etZzyAmTmUEyIvdlJLCS/8NCkC9nRawc=",
-        "owner": "neovim",
-        "repo": "neovim",
-        "rev": "37e2ee4b26875d3327f0e232ac91d86fefa9b70e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "neovim",
-        "repo": "neovim",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
-      "locked": {
-        "lastModified": 1797024251,
-        "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "5845f98838c97f955775009bea141c8e442b692c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
       "locked": {
         "lastModified": 1796840808,
         "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
@@ -133,8 +60,7 @@
       "inputs": {
         "helium": "helium",
         "home-manager": "home-manager",
-        "neovim-nightly-overlay": "neovim-nightly-overlay",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

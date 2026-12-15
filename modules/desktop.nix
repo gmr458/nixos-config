@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 let
   gstPlugins = with pkgs.gst_all_1; [
@@ -33,11 +33,6 @@ in
   programs.zsh.enable = true;
   programs.gpu-screen-recorder.enable = true;
   programs.gpu-screen-recorder.ui.enable = true;
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  };
 
   environment.sessionVariables = {
     GST_PLUGIN_SYSTEM_PATH_1_0 = pkgs.lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gstPlugins;
